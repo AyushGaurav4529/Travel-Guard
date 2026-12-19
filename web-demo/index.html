@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelGuard AI — Mobile Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="studio">
+    <div class="studio-bar">
+      <div class="studio-brand">
+        <span class="material-symbols-rounded">shield_moon</span>
+        <span>TravelGuard AI</span>
+        <span class="studio-badge">Interactive Mobile Preview</span>
+      </div>
+      <div class="studio-actions">
+        <button id="themeToggle" class="studio-btn" type="button" title="Toggle phone light/dark mode">
+          <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="phone-frame" id="phoneFrame" data-theme="light">
+      <div class="phone-speaker"></div>
+      <div class="phone-screen">
+        <!-- Phone Status Bar -->
+        <div class="status-bar">
+          <span id="statusClock">15:30</span>
+          <div class="camera-hole"></div>
+          <div class="status-icons">
+            <span class="material-symbols-rounded">signal_cellular_alt</span>
+            <span class="material-symbols-rounded">wifi</span>
+            <span class="material-symbols-rounded">battery_full</span>
+          </div>
+        </div>
+
+        <!-- App Content Root -->
+        <div id="appRoot" class="app-root"></div>
+
+        <!-- Snackbar / Toast -->
+        <div id="snackbar" class="snackbar hidden"></div>
+
+        <!-- Modal / Bottom Sheet Overlay -->
+        <div id="overlay" class="overlay hidden"></div>
+
+        <!-- Android Gesture Bar -->
+        <div class="gesture-bar"><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

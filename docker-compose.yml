@@ -1,0 +1,29 @@
+services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      # Safe only because port 8000 is not published; Caddy is the sole caller.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - data:/data
+  backup:
+    build: ./backend
+    restart: unless-stopped
+    command: sh -c "while true; do python -m app.manage backup /backups; sleep 86400; done"
+    volumes:
+      - data:/data
+      - backups:/backups
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN to your server's domain name}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+volumes:
+  data:
+  backups:
+  caddy_data:
